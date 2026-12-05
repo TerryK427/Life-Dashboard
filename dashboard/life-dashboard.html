@@ -2557,7 +2557,6 @@ function renderTodo(){
       li.appendChild(el("span", "td-text", it.text));
       const meta = el("span", "td-meta"), due = dueInfo(it);
       if (due) meta.appendChild(el("span", "td-due" + (due.cls ? " " + due.cls : ""), due.text));
-      if (!it.done && it.createdAt < +today) meta.appendChild(el("span", "td-from", "from " + md(new Date(it.createdAt))));
       li.appendChild(meta);
       const ed = el("button", "td-edit"); ed.type = "button"; ed.innerHTML = TD_EDIT;
       ed.setAttribute("aria-label", "Edit task: " + it.text); ed.title = "Edit";
