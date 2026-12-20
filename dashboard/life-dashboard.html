@@ -351,7 +351,7 @@ ul{list-style:none;margin:0;padding:0}
 
 @media print{
   body.print-rs{background:#fff;color:#000;padding:0}
-  body.print-rs .top,body.print-rs #view-dash,body.print-rs #view-opp,body.print-rs .mm-card,body.print-rs .rs-card .card-h,body.print-rs .rs-quick,body.print-rs #rs-msg,body.print-rs .rs-tools-e,body.print-rs .badge,body.print-rs dialog{display:none!important}
+  body.print-rs .top,body.print-rs #view-dash,body.print-rs #view-opp,body.print-rs #view-news,body.print-rs .mm-card,body.print-rs .rs-card .card-h,body.print-rs .rs-quick,body.print-rs #rs-msg,body.print-rs .rs-tools-e,body.print-rs .badge,body.print-rs dialog{display:none!important}
   body.print-rs #view-me{display:block!important}
   body.print-rs .card{border:0;box-shadow:none;background:#fff;padding:0}
   body.print-rs .print-only{display:block}
@@ -490,6 +490,46 @@ ul{list-style:none;margin:0;padding:0}
 .paper .note-s{color:#7d7563}
 
 @media (prefers-reduced-motion:no-preference){.card{transition:border-color .2s}}
+
+/* ---------- News ---------- */
+.nw-card{container-type:inline-size}
+.nw-card .seg button{min-width:30px}
+.nw-card .seg button:disabled{cursor:default;opacity:1}
+.nw-card .seg button[id="nw-prev"]:disabled,.nw-card .seg button[id="nw-next"]:disabled{opacity:.35}
+.nw-lead{font-size:14.5px;line-height:1.55;color:var(--fg);padding:10px 12px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0;word-break:keep-all;overflow-wrap:anywhere}
+.nw-sec{display:flex;flex-direction:column;gap:8px}
+.nw-sec + .nw-sec{margin-top:10px}
+.nw-sec h3{margin:0;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);display:flex;gap:8px;align-items:baseline}
+.nw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px}
+.nw{border:1px solid var(--line);border-radius:8px;background:var(--raise);padding:12px 13px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.nw-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.nw-title{font-weight:600;font-size:14px;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+.nw-badge{flex:none;font-size:10.5px;font-weight:600;letter-spacing:.04em;padding:2px 8px;border-radius:999px;border:1px solid var(--line-strong);color:var(--muted);white-space:nowrap}
+.nw-badge.bal{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.nw-badge.lh{color:#7ea6f0;border-color:#7ea6f0;background:rgba(126,166,240,.10)}
+.nw-badge.rh{color:#ec7d73;border-color:#ec7d73;background:rgba(236,125,115,.10)}
+.nw-sum{font-size:13px;color:var(--fg);line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.nw-why{font-size:12px;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}
+.nw-why b{color:var(--dim);font-weight:500;text-transform:uppercase;font-size:10.5px;letter-spacing:.06em;margin-right:4px}
+.nw-bar{display:flex;height:6px;border-radius:999px;overflow:hidden;background:var(--line)}
+.nw-bar span{display:block;height:100%}
+.nw-frame{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nw-frame div{font-size:12px;line-height:1.5;color:var(--muted);padding:7px 9px;border-radius:6px;background:var(--panel);word-break:keep-all;overflow-wrap:anywhere}
+.nw-frame b{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;margin-bottom:2px}
+.nw-frame .fl b{color:#7ea6f0}.nw-frame .fr b{color:#ec7d73}
+.nw-src{display:flex;flex-wrap:wrap;gap:5px}
+.nw-src a{font-size:11.5px;text-decoration:none;padding:2px 8px 2px 6px;border-radius:999px;border:1px solid var(--line-strong);color:var(--fg);display:inline-flex;align-items:center;gap:5px;max-width:100%}
+.nw-src a:hover{border-color:var(--accent)}
+.nw-src a i{width:7px;height:7px;border-radius:50%;flex:none;font-style:normal}
+.lv-L{--lv:#5b8def}.lv-LL{--lv:#9ab8f2}.lv-C{--lv:#a7a1c4}.lv-LR{--lv:#f0a49c}.lv-R{--lv:#e5584c}.lv-NA{--lv:#5c6670}
+.nw-src a i,.nw-bar span{background:var(--lv)}
+.nw-key{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.nw-key summary{cursor:pointer;color:var(--accent);font-size:11.5px}
+.nw-key p{margin:8px 0 0;max-width:80ch;line-height:1.55}
+.nw-scale{display:flex;gap:4px;margin-top:10px;flex-wrap:wrap}
+.nw-scale span{font-size:11px;padding:2px 9px;border-radius:999px;color:#0f1215;background:var(--lv);font-weight:600}
+@container (max-width:520px){.nw-frame{grid-template-columns:1fr}.nw-grid{grid-template-columns:1fr}}
+
 </style>
 
 <div class="wrap">
@@ -502,6 +542,7 @@ ul{list-style:none;margin:0;padding:0}
     <div class="topright">
       <div class="views" role="tablist" aria-label="View">
         <button type="button" role="tab" id="tab-dash" aria-controls="view-dash" aria-selected="true">Dashboard</button>
+        <button type="button" role="tab" id="tab-news" aria-controls="view-news" aria-selected="false" tabindex="-1">News</button>
         <button type="button" role="tab" id="tab-opp" aria-controls="view-opp" aria-selected="false" tabindex="-1">Opportunities</button>
         <button type="button" role="tab" id="tab-me" aria-controls="view-me" aria-selected="false" tabindex="-1">Career</button>
       </div>
@@ -587,6 +628,29 @@ ul{list-style:none;margin:0;padding:0}
       <textarea id="note" placeholder="Write anything. It saves as you type." spellcheck="false"></textarea>
     </section>
     </div>
+  </div>
+
+  <div class="me" id="view-news" role="tabpanel" aria-labelledby="tab-news" hidden>
+    <section class="card span nw-card" aria-labelledby="h-nw">
+      <div class="card-h"><h2 id="h-nw">Morning news <span class="n" id="nw-n"></span></h2>
+        <span class="card-tools">
+          <span class="note-s" id="nw-upd"></span>
+          <span class="seg" role="group" aria-label="Day">
+            <button type="button" id="nw-prev" aria-label="Previous day">‹</button>
+            <button type="button" id="nw-day" aria-pressed="true" disabled>Today</button>
+            <button type="button" id="nw-next" aria-label="Next day">›</button>
+          </span>
+        </span>
+      </div>
+      <div id="nw-lead" class="nw-lead" hidden></div>
+      <div id="nw-box"><div class="empty">Loading the news…</div></div>
+      <details class="nw-key">
+        <summary>How the left / center / right labels work</summary>
+        <div class="nw-scale" aria-hidden="true"><span class="lv-L">Left</span><span class="lv-LL">Lean left</span><span class="lv-C">Center</span><span class="lv-LR">Lean right</span><span class="lv-R">Right</span></div>
+        <p>Each source is labelled by the <b>outlet's</b> overall lean, not by judging the single article. International outlets follow widely used media-bias ratings (AllSides, Ad Fontes); Korean outlets follow the commonly cited 진보 / 중도 / 보수 split (e.g. 한겨레·경향 진보, 연합·KBS 중도, 조선·중앙·동아 보수). These ratings are themselves debated, so treat them as a guide.</p>
+        <p>For political stories, the bar shows which side's outlets covered it, the badge says whether coverage was balanced or one-sided, and “How each side frames it” compares the angles. Non-political stories (science, most tech) are marked <i>Not political</i>.</p>
+      </details>
+    </section>
   </div>
 
   <div class="me" id="view-opp" role="tabpanel" aria-labelledby="tab-opp" hidden>
@@ -1485,6 +1549,104 @@ function renderHack(){
   renderHack();
 })();
 
+/* ---------- News ----------
+   A scheduled Claude task writes one document per morning to data/users/<uid>/news/items/<YYYY-MM-DD>:
+   { date, generatedAt (ms), lead, sections: [{ name, stories: [{ title, summary, why, political (bool),
+     coverage ("balanced"|"left"|"right"|null = no clear left/right angle), framing: {left, right} | null,
+     sources: [{ outlet, lean ("L"|"LL"|"C"|"LR"|"R"|"NA"), url }] }] }] }
+   Lean is the outlet's overall rating, not a verdict on the single article. */
+const NW = { days: [], ready: false, off: false, err: false, idx: 0, updated: null };
+const LEAN_NAME = { L: "Left", LL: "Lean left", C: "Center", LR: "Lean right", R: "Right", NA: "Unrated" };
+const LEAN_ORDER = ["L", "LL", "C", "LR", "R"];
+function nwDayLabel(d){
+  const t = ymd(new Date());
+  if (d === t) return "Today";
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  if (d === ymd(y)) return "Yesterday";
+  const dt = parseDateOnly(d);
+  return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][dt.getDay()] + " " + md(dt);
+}
+function nwBadge(st){
+  if (!st.political) return ["", "Not political"];
+  if (st.coverage === "left") return ["lh", "Mostly left coverage"];
+  if (st.coverage === "right") return ["rh", "Mostly right coverage"];
+  if (st.coverage === "balanced") return ["bal", "Balanced coverage"];
+  return ["", "Political · no clear L/R split"];
+}
+function renderNews(){
+  const box = $("nw-box"), lead = $("nw-lead"); box.textContent = ""; lead.hidden = true;
+  const prev = $("nw-prev"), next = $("nw-next"), day = $("nw-day");
+  prev.disabled = next.disabled = true;
+  if (NW.off){ box.appendChild(el("div", "empty", "The news works when the dashboard is open in Claude.")); return; }
+  if (NW.err){ box.appendChild(el("div", "empty", "Couldn't load the news. Reopen the page.")); return; }
+  if (!NW.ready){ box.appendChild(el("div", "empty", "Loading the news…")); return; }
+  if (!NW.days.length){ day.textContent = "Today"; box.appendChild(el("div", "empty", "No digest yet. It arrives every morning around 06:15.")); return; }
+  NW.idx = Math.max(0, Math.min(NW.idx, NW.days.length - 1));
+  const D = NW.days[NW.idx];
+  day.textContent = nwDayLabel(D.date || D.id);
+  prev.disabled = NW.idx >= NW.days.length - 1; next.disabled = NW.idx === 0;
+  $("nw-upd").textContent = D.generatedAt ? "Made " + pad(new Date(D.generatedAt).getHours()) + ":" + pad(new Date(D.generatedAt).getMinutes()) : "";
+  if (NW.idx === 0 && (D.date || D.id) !== ymd(new Date()) && new Date().getHours() >= 7)
+    box.appendChild(el("div", "msg", "Today's digest hasn't arrived yet. This is the latest one."));
+  if (D.lead){ lead.textContent = D.lead; lead.hidden = false; }
+  let n = 0;
+  for (const sec of (D.sections || [])){
+    const stories = sec.stories || []; if (!stories.length) continue;
+    const s = el("section", "nw-sec");
+    const h = el("h3", null, sec.name || ""); s.appendChild(h);
+    const g = el("div", "nw-grid");
+    for (const st of stories){
+      n++;
+      const c = el("article", "nw");
+      const top = el("div", "nw-top");
+      top.appendChild(el("div", "nw-title", st.title || ""));
+      const [bc, bt] = nwBadge(st); top.appendChild(el("span", "nw-badge " + bc, bt));
+      c.appendChild(top);
+      const src = (st.sources || []).filter(x => x && x.outlet);
+      if (st.political && src.length){
+        const bar = el("div", "nw-bar"); bar.setAttribute("role", "img");
+        const cnt = {}; for (const x of src) cnt[x.lean] = (cnt[x.lean] || 0) + 1;
+        const desc = [];
+        for (const k of LEAN_ORDER) if (cnt[k]){ const b = el("span", "lv-" + k); b.style.flex = cnt[k]; bar.appendChild(b); desc.push(cnt[k] + " " + LEAN_NAME[k]); }
+        bar.setAttribute("aria-label", "Sources: " + desc.join(", "));
+        if (desc.length) c.appendChild(bar);
+      }
+      if (st.summary) c.appendChild(el("div", "nw-sum", st.summary));
+      if (st.why){ const w = el("div", "nw-why"); w.appendChild(el("b", null, "Why it matters")); w.appendChild(document.createTextNode(st.why)); c.appendChild(w); }
+      if (st.political && st.framing && (st.framing.left || st.framing.right)){
+        const f = el("div", "nw-frame");
+        const l = el("div", "fl"); l.appendChild(el("b", null, "Left-leaning outlets")); l.appendChild(document.createTextNode(st.framing.left || "Little coverage from this side."));
+        const r = el("div", "fr"); r.appendChild(el("b", null, "Right-leaning outlets")); r.appendChild(document.createTextNode(st.framing.right || "Little coverage from this side."));
+        f.appendChild(l); f.appendChild(r);
+        const det = el("details"); det.appendChild(el("summary", "nw-why", "How each side frames it")); det.appendChild(f);
+        det.querySelector("summary").style.cursor = "pointer";
+        c.appendChild(det);
+      }
+      if (src.length){
+        const sl = el("div", "nw-src");
+        for (const x of src){
+          const a = el("a", "lv-" + (LEAN_NAME[x.lean] ? x.lean : "NA"));
+          if (/^https?:\/\//i.test(x.url || "")){ a.href = x.url; a.target = "_blank"; a.rel = "noopener noreferrer"; }
+          a.appendChild(el("i")); a.appendChild(document.createTextNode(x.outlet));
+          a.title = (LEAN_NAME[x.lean] || "Unrated") + (x.title ? " · " + x.title : "");
+          a.setAttribute("aria-label", x.outlet + ", " + (LEAN_NAME[x.lean] || "Unrated") + ", opens the article in a new tab");
+          sl.appendChild(a);
+        }
+        c.appendChild(sl);
+      }
+      g.appendChild(c);
+    }
+    s.appendChild(g); box.appendChild(s);
+  }
+  $("nw-n").textContent = n ? n + " stories" : "";
+  if (!n) box.appendChild(el("div", "empty", "This digest has no stories."));
+}
+(function initNews(){
+  $("nw-prev").addEventListener("click", () => { NW.idx++; renderNews(); });
+  $("nw-next").addEventListener("click", () => { NW.idx--; renderNews(); });
+  renderNews();
+})();
+
 /* 단기 알바: 1–2 day gigs in 서울 + 용인 (remote 통번역 tagged Online).
    Excludes 쿠팡, 물류센터, 주방·서빙, 새벽·야간, and gigs needing training or a certificate.
    Claude refreshes data/users/<uid>/gigs when asked. */
@@ -1680,7 +1842,7 @@ const RS_CATS = [
 const catsFor = st => RS_CATS.filter(c => !(st === "hs" && c[0] === "lang"));
 const rsCat = k => RS_CATS.find(c => c[0] === k) || RS_CATS[0];
 const MM_COLORS = ["#86b7c9", "#7fc39b", "#e3b263", "#b39ddb", "#e0796d", "#4db6ac", "#f48fb1", "#a1887f"];
-const VIEWS = ["dash", "opp", "me"];
+const VIEWS = ["dash", "news", "opp", "me"];
 const ME = {
   off: false, err: false, mindReady: false, rsReady: false, nodes: [], rs: [], mindCol: null, rsCol: null,
   sel: null, armed: null, armT: null, lang: "ko", view: "map", hideDone: false, tab: "dash", stage: "uni",
@@ -2674,6 +2836,7 @@ function saveNote(){
 function localFallback(){
   noteLocal = true;
   HK.off = true; renderHack();
+  NW.off = true; renderNews();
   GG.off = true; renderGig();
   for (const k in OPP) OPP[k].off = true; renderAllOpp();
   ME.off = true; renderMind(); renderResume();
@@ -2709,6 +2872,10 @@ async function bootStore(){
       L.items = snap.docs.map(d => Object.assign({id: d.id}, d.data())); L.ready = true; renderOpp(k);
     }, () => { L.err = true; renderOpp(k); });
   }
+  db.doc("data/users/" + uid + "/news").collection("items").onSnapshot(snap => {
+    NW.days = snap.docs.map(d => Object.assign({id: d.id}, d.data())).sort((a, b) => String(b.date || b.id).localeCompare(String(a.date || a.id)));
+    NW.ready = true; renderNews();
+  }, () => { NW.err = true; renderNews(); });
   meBoot(db, uid);
   TODO.col = db.doc("data/users/" + uid + "/todo").collection("items");
   TODO.col.orderBy("createdAt", "asc").onSnapshot(snap => {

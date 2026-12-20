@@ -12,11 +12,12 @@ A personal dashboard that pulls my Google Calendar and Gmail into one dark, quie
 
 | Part | What it is | Where it runs |
 |---|---|---|
-| **Dashboard** | Three tabs. **Dashboard**: today's events as a to-do list (time, color, details), the next 7 days, key emails, a heads-up list, a to-do list, a free-time finder and a sticky note. **Opportunities**: lists of hackathons, 1–2 day part-time gigs, scholarships, extracurricular programs, and contests and internships. **Career**: a mindmap and resume tracker. Tab / Shift+Tab switches between them | Claude artifact, reading Calendar and Gmail live each time it opens |
+| **Dashboard** | Four tabs. **Dashboard**: today's events as a to-do list (time, color, details), the next 7 days, key emails, a heads-up list, a to-do list, a free-time finder and a sticky note. **News**: the morning news digest. **Opportunities**: lists of hackathons, 1–2 day part-time gigs, scholarships, extracurricular programs, and contests and internships. **Career**: a mindmap and resume tracker. Tab / Shift+Tab switches between them | Claude artifact, reading Calendar and Gmail live each time it opens |
 | **Laptop launcher** | Opens the dashboard as an app window about 5–10 seconds after Windows sign-in | Windows Startup folder |
 | **Morning brief** | Push at 05:47 with today's events only | Claude scheduled task (cloud) |
 | **Tomorrow preview** | Push at 21:44 with tomorrow's events, flagging early starts | Claude scheduled task (cloud) |
 | **Weekly preview** | Email every Sunday at 19:41 with the week ahead, organized by day | Claude scheduled task (cloud) |
+| **Morning news** | At 06:13: summarizes the day's important news into the News tab, labels political sources left / center / right, and pushes the top 3 headlines | Claude scheduled task (cloud) |
 
 Rules I asked for:
 - Events colored **Tomato** in Google Calendar are important tasks. They show in red on the dashboard, get a 🔴 in pushes and are listed first in the weekly email.
@@ -61,6 +62,8 @@ I built this over two days by describing what I wanted to Claude, testing the re
 20. **Reorganized into three tabs.** The hackathon and gig lists moved off the main dashboard into their own **Opportunities** tab, and the "Me" tab was renamed **Career**. Pressing Tab now switches to the next tab (Shift+Tab goes back, and it wraps around), so I can flip between them from the keyboard. While I'm typing in a box, like a to-do or the sticky note, Tab still moves between fields as usual. The page remembers which tab I was on.
 21. **Feature: scholarships, extracurriculars, and contests & internships.** I remembered there was one more thing I wanted next to the hackathons and gigs, and Claude helped me pin it down with a few options. It turned out to be three: scholarships (national, foundation and university ones, only those I'm actually eligible for), extracurricular programs and supporter groups (international/UN, IT/AI/game dev, and language/culture), and contests plus internships (dev internships and international-organization internships, mainly winter/summer-break ones). Each list shows who can apply, the deadline with the weekday, the activity period, what you get, and a status like "Due in 2d", sorted by deadline, with "Find more" links to the boards. The Sunday scheduled task that refreshes the hackathon and gig lists now refreshes these three too.
 
+22. **Feature: a morning news digest with political-lean labels.** I wanted the important news summarized every morning, and for political stories, to see whether the sources lean left, right or center. Every morning at 06:13 a scheduled task searches the news in Korean and English, picks the top stories (Korea, a world section spread across regions, tech and AI), and writes a short summary and a "why it matters" line for each into a new **News** tab, then pushes the top 3 headlines to my phone. To keep the labels from being the AI's opinion, each source is labelled by its outlet's commonly cited lean from a fixed list (AllSides-style ratings for foreign outlets, the usual 진보 / 중도 / 보수 split for Korean ones). From that, each political story gets a badge (Balanced, Mostly left or Mostly right coverage), a bar showing which sides covered it, and a fold-out comparing how each side framed it. Big news sites block direct page reads, so the task works from search results, and the page explains these limits in a "How the labels work" note. ‹ › buttons go back through the last 14 days.
+
 What I take from this: the AI wrote the code quickly, but every bug above was found by using the thing for real. The AI's tests didn't catch any of them. Most of my work was in deciding what it should do and noticing when it didn't.
 
 ## Repository layout
@@ -77,6 +80,7 @@ scheduled-tasks/
   README.md                  Schedules and cron expressions
   daily-brief.md             One prompt for the 05:47 and 21:44 pushes
   weekly-preview-email.md    Prompt for the Sunday email
+  news-digest.md             Prompt for the 06:13 news digest
 ```
 
 ## Setting it up yourself
@@ -87,7 +91,7 @@ This is not a standalone web app. The page uses Claude's artifact runtime (`wind
 2. Ask Claude to publish `dashboard/life-dashboard.html` as an artifact with these capabilities:
    `mcp` (Google Calendar: `list_calendars`, `list_events`; Gmail: `search_threads`), `db`, `user`, `downloads` and `sample`.
    Then replace the placeholder calendar IDs in `CAL_COLORS` with your own and set their colors.
-3. Ask Claude to create the three scheduled tasks from the files in `scheduled-tasks/`. Replace `YOUR_EMAIL@gmail.com` and adjust the time zone if you are not in Seoul.
+3. Ask Claude to create the scheduled tasks from the files in `scheduled-tasks/`. Replace `YOUR_EMAIL@gmail.com` and `YOUR_ARTIFACT_ID`, and adjust the time zone if you are not in Seoul.
 4. On Windows, put your artifact link in place of `YOUR_ARTIFACT_ID` in `windows/install.ps1` and `windows/launch.ps1`, keep the folder somewhere permanent and double-click `Install Life Dashboard.cmd`.
 
 ## Limitations
