@@ -1,10 +1,12 @@
-# Morning news digest
+# Morning brief + news digest
 
 - **Schedule:** Daily 06:13 Asia/Seoul (`CRON_TZ=Asia/Seoul 13 6 * * *`)
 - **Notifications:** push (the final reply is the notification)
-- **Connectors:** none. It uses web search and the dashboard's own storage.
+- **Connectors:** Google Calendar (read only), plus web search and the dashboard's own storage.
 
-Fills the **News** tab: one entry per day with a one-line overview and stories grouped into Korea, World, Tech & AI and (on big days) Latin America. Each story has a summary, a "why it matters" line and links to the articles. Political stories also get:
+One morning notification with **today's schedule on the first line** and the top headlines on the second. The schedule uses the same format the old morning brief did (🔴 for Tomato important tasks, ⚠ for overlaps) and is also saved to the dashboard.
+
+It also fills the **News** tab: one entry per day with a one-line overview and stories grouped into Korea, World, Tech & AI and (on big days) Latin America. Each story has a summary, a "why it matters" line and links to the articles. Political stories also get:
 
 - **Source labels** (Left / Lean left / Center / Lean right / Right) from a fixed list of outlets in the prompt. The label is the outlet's commonly cited overall lean, not a judgment of the single article. Foreign outlets follow AllSides-style ratings; Korean outlets follow the usual 진보 / 중도 / 보수 split.
 - **A coverage badge:** Balanced, Mostly left or Mostly right, depending on which sides' outlets covered the story, or "no clear L/R split" when the story isn't a left-vs-right issue.
@@ -17,12 +19,19 @@ Replace `YOUR_ARTIFACT_ID` with your dashboard's artifact link.
 ## Prompt
 
 ```text
-Daily morning news digest for the user, a university student who lives in Seoul (Asia/Seoul, UTC+9). It goes into the News tab of their Life Dashboard artifact, and your final reply is pushed to their phone. The ONLY thing you may change is the news data described below. Never touch the calendar, email, the page code, or any other collection.
+Daily morning brief and news digest for the user, a university student who lives in Seoul (Asia/Seoul, UTC+9). The news goes into the News tab of their Life Dashboard artifact, and your final reply (today's schedule plus top headlines) is pushed to their phone. The ONLY things you may change are the news data and the brief document described below. Never create, edit or delete calendar events or emails (reading the calendar is required), and never touch the page code or any other collection.
 
 ARTIFACT: https://claude.ai/artifact/YOUR_ARTIFACT_ID
 Database tools: use the ArtifactData tool (load with ToolSearch "select:ArtifactData" if deferred) with that url, where "me" in paths means the user. If instead you have the mcp__claude-artifacts__db_* tools, call db_whoami first and use the returned id in place of "me".
 
-0. DATE: run TZ=Asia/Seoul date '+%Y-%m-%d %a' and use that as today; get epoch ms with date +%s%3N.
+0. DATE: run TZ=Asia/Seoul date '+%Y-%m-%d %a' and use that as today (never the UTC date); get epoch ms with date +%s%3N.
+
+A. TODAY'S SCHEDULE (do this first):
+   - With the Google Calendar connector, call list_calendars, then list_events on EVERY calendar it returns (including shared/family calendars and the holidays calendar) with timeZone "Asia/Seoul", startTime = <today>T00:00:00, endTime = <today + 1 day>T00:00:00 (no offset). Check the events start on today's Seoul date; if not, redo with the right date. If a call errors, retry it once.
+   - Merge them, skip cancelled ones, all-day events first, then timed events by start time. An event whose colorId is "11" (Tomato) is an important task: put 🔴 directly before its time and never drop it.
+   - Write SCHEDULE as one line: "Today (Wed 12/23, N): All day 휴가 · 🔴 10:00 팀 회의 · 19:00 과외" (real weekday and date, N = number of events, 24-hour times, titles exactly as written). Add " ⚠ overlap" if two timed events overlap. If there are no events: "Today (<day> <M/D>): nothing scheduled". Keep SCHEDULE at most 170 characters: if longer, keep Tomato events and the earliest others and end with "+N more".
+   - If the Calendar connector is unavailable or list_calendars still fails after the retry, SCHEDULE = "⚠ Couldn't read Google Calendar, double-check your schedule". If only some calendars failed, start SCHEDULE with "⚠ Some calendars didn't load · ".
+   - Save it: "set" document "data/users/me/briefs/items/<today>-morning" = {date: "<today>", kind: "morning", text: SCHEDULE, generatedAt: <epoch ms>} (read first and pin its version if it exists). If saving fails, carry on.
 
 1. GATHER NEWS from the last ~24 hours. Major news sites block WebFetch, so use WebSearch (mode "extended" for news; send several searches per turn). Search in both Korean and English, and search for EACH story separately so you find several outlets per story. Useful: allowed_domains lists of outlets, queries like "<topic> 사설", "<topic> 조선일보", "<topic> 한겨레". Only use stories you saw in results dated within ~36 hours; never invent facts, quotes or numbers. Keep event dates exact (note US vs Korean time when it matters).
    Sections and story counts (skip a section rather than pad it):
@@ -52,7 +61,11 @@ Database tools: use the ArtifactData tool (load with ToolSearch "select:Artifact
    - list collection "data/users/me/news/items" and "delete" (pinned) any document whose id is more than 14 days before today.
    If a write fails with a version mismatch, re-read and retry once.
 
-5. FINAL REPLY: delivered to the phone as a push notification. Exactly one line, under 200 characters, no markdown, no preamble: "News <M/D>: " then the 3 most important headlines, very short, separated by " · ", e.g.
-   "News 12/21: Trump ties USFK to trade deficit · Campus assemblies spread over chief justice impeachment · UN picks caretaker chief"
-   If the save failed or the database tool was unavailable: "⚠ Couldn't update today's news on the dashboard (<short reason>). Headlines: <2 short headlines>".
+5. FINAL REPLY: delivered to the phone as a push notification. Exactly this and nothing else (no preamble, no markdown), at most 300 characters:
+   line 1: SCHEDULE from step A
+   line 2: "News: " then the 2–3 most important headlines, very short, separated by " · " (shorten or drop the last headline to stay within 300 characters; never shorten SCHEDULE for the news)
+   Example:
+   "Today (Wed 12/23, 3): All day 휴가 · 10:00 팀 회의 · 19:00 과외
+News: UN picks caretaker chief · Chipmakers raise 2027 outlook"
+   If the news save failed or the database tool was unavailable, line 2 is: "⚠ News not saved to dashboard (<short reason>). " then 1–2 short headlines.
 ```
